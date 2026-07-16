@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пистачиевый сайт</title>
+    <link rel="stylesheet" href="https://fonts.font.im/css2?family=Poppins:wght@400;600&display=swap">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #93C572; /* Пистачиевый цвет */
+            color: #800000; /* Бордовый текст */
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .background-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.2;
+            background-image: url('https://image.qwenlm.ai/public_source/b4dc7bee-1a4f-4e9c-a24c-d98f8c4b1010/1b9b59ac5-70c6-461f-b92e-992aa9bf0345.png');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .gold-border {
+            border: 8px solid #D4AF37; /* Золотой */
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+            padding: 30px;
+            margin: 20px;
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 30px;
+            text-shadow: 3px 3px 5px rgba(0, 0, 0, 0.3);
+            color: #800000;
+        }
+
+        p {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            margin: 15px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            color: white;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(to right, #D4AF37, #F9E076); /* Золотой градиент */
+            border: 3px solid #D4AF37;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(to right, #C0C0C0, #E6E6E6); /* Серебряный градиент */
+            border: 2px solid #C0C0C0;
+            color: #800000;
+        }
+
+        .youtube-btn {
+            background: linear-gradient(to right, #FF0000, #CC0000);
+            border: 3px solid #FFFFFF;
+            color: white;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 30px auto;
+            width: fit-content;
+        }
+
+        .youtube-icon {
+            font-size: 1.5rem;
+        }
+
+        .interactive-element {
+            margin: 20px 0;
+            padding: 15px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .interactive-element:hover {
+            transform: scale(1.05);
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+
+        footer {
+            margin-top: 50px;
+            padding: 20px;
+            color: #800000;
+            font-size: 1rem;
+        }
+
+        /* Стили для карточек */
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 2px solid #D4AF37;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 2px solid #D4AF37;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card-title {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: #800000;
+        }
+
+        .card-text {
+            font-size: 1rem;
+            color: #333;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="background-container"></div>
+    
+    <div class="container gold-border page active" id="page1">
+        <h1>Добро пожаловать!</h1>
+        <p>Это интерактивный сайт с пистачиевой темой и изысканным дизайном. Наслаждайтесь путешествием!</p>
+        
+        <button class="btn btn-primary" id="goToPage2">Перейти к знаменитостям</button>
+        
+        <div class="interactive-element">
+            <p>Нажмите на меня!</p>
+        </div>
+        
+        <a href="https://www.youtube.com/" target="_blank" class="youtube-btn btn">
+            <span class="youtube-icon">▶</span> Перейти на YouTube
+        </a>
+        
+        <footer>
+            <p>Создано с ❤️ | Интерактивный сайт 2026</p>
+        </footer>
+    </div>
+
+    <div class="container gold-border page" id="page2">
+        <h1>Знаменитости эпохи</h1>
+        <p>Узнайте о великих личностях прошлого и их вкладе в историю</p>
+        
+        <button class="btn btn-secondary" id="goToPage1">Вернуться назад</button>
+        
+        <div class="cards-container" id="celebrityCards">
+            <!-- Карточки будут добавлены через JavaScript -->
+        </div>
+    </div>
+
+    <script>
+        // Массив данных для карточек
+        const celebrities = [
+            { name: "Леонардо да Винчи", desc: "Итальянский художник, ученый и изобретатель эпохи Возрождения", img: ["https://leonardo-sochi.ru/wp-content/uploads/2024/01/leonardo_portret-768x746.jpg"] },
+            
+            
+            { name: "Шекспир", desc: "Английский драматург и поэт, один из величайших писателей", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwBoLZX2am8cK3K71KRG1mmusLO1CbO9lLDJsmjX1q4w&s=10" },
+            
+            { name: "Клеопатра", desc: "Последняя правительница Египта из династии Птолемеев", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTCHrksvf0E3uVVy4jE2ZX9JLt-JWegSknZeSJFmycN_0BzDJHmqc7ztK73&s=10" },
+            
+            
+            { name: "Жанна д'Арк", desc: "Французская национальная героиня, святая", img: "https://www.calend.ru/img/content_persons/i1/1547.jpg" },
+            
+            
+           
+            
+            { name: "Ван Гог", desc: "Нидерландский художник, один из основоположников модернизма", img: "https://upload.wikimedia.org/wikipedia/commons/3/38/VanGogh_1887_Selbstbildnis.jpg" },
+            
+            { name: "Екатерина II", desc: "Императрица России, правление которой стало золотым веком", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQw_P3wTORc_W45-czdIWt3gLf3Dumvb1FIlVu56ZWfnAj4bmOISYB3Hy8&s=10" },
+            
+            
+           
+        ];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const page1 = document.getElementById('page1');
+            const page2 = document.getElementById('page2');
+            const goToPage2Btn = document.getElementById('goToPage2');
+            const goToPage1Btn = document.getElementById('goToPage1');
+            const interactiveElements = document.querySelectorAll('.interactive-element');
+            const cardsContainer = document.getElementById('celebrityCards');
+            
+            // Создание карточек
+            celebrities.forEach(person => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <img src="${person.img}" alt="${person.name}" class="card-img">
+                    <div class="card-content">
+                        <h3 class="card-title">${person.name}</h3>
+                        <p class="card-text">${person.desc}</p>
+                    </div>
+                `;
+                cardsContainer.appendChild(card);
+            });
+            
+            // Переключение страниц
+            goToPage2Btn.addEventListener('click', () => {
+                page1.classList.remove('active');
+                page2.classList.add('active');
+            });
+            
+            goToPage1Btn.addEventListener('click', () => {
+                page2.classList.remove('active');
+                page1.classList.add('active');
+            });
+            
+            // Интерактивные элементы
+            interactiveElements.forEach(element => {
+                element.addEventListener('click', function() {
+                    this.style.backgroundColor = 'rgba(212, 175, 55, 0.3)';
+                    setTimeout(() => {
+                        this.style.backgroundColor = 'rgba(255, 255, 255, 0.2)';
+                    }, 300);
+                    
+                    // Добавляем эффект вспышки
+                    this.innerHTML += '<div class="flash"></div>';
+                    const flash = this.querySelector('.flash');
+                    flash.style.position = 'absolute';
+                    flash.style.top = '0';
+                    flash.style.left = '0';
+                    flash.style.width = '100%';
+                    flash.style.height = '100%';
+                    flash.style.background = 'rgba(255, 255, 255, 0.7)';
+                    flash.style.borderRadius = '10px';
+                    flash.style.animation = 'flash 0.5s';
+                    
+                    setTimeout(() => {
+                        flash.remove();
+                    }, 500);
+                });
+            });
+            
+            // Анимация вспышки
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes flash {
+                    0% { opacity: 1; }
+                    100% { opacity: 0; }
+                }
+            `;
+            document.head.appendChild(style);
+        });
+    </script>
+</body>
+</html>
